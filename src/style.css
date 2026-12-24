@@ -1,0 +1,5 @@
+/* Hallmark · redesign: restyle · scope: app · tokens in ../assets/base.css */
+:root{--wall:#3a4154;--sand:#e3c78a;--seen:#b9c6ee;--path:#c4453a;--begin:#1d6b3a;--end:#7d1f18}
+:root[data-theme=dark]{--wall:#7b849a;--sand:#6e5a2c;--seen:#2c3a6b;--path:#e0766c;--begin:#6cca8c;--end:#ffb3aa}
+#algorithm{width:auto}#grid{width:100%;padding:0;touch-action:none;cursor:crosshair}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-inline-end:8px;vertical-align:-2px}
