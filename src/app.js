@@ -17,7 +17,7 @@ function draw() {
   const seen = new Set(result?.visited.slice(0, shown)), finished = result && shown >= result.visited.length;
   ctx.fillStyle = color('line'); ctx.fillRect(0, 0, canvas.width, canvas.height);
   cells.forEach((c, i) => { fill(i, color(c === 0 ? 'wall' : c > 1 ? 'sand' : 'surface'), c ? 0.5 : 0); if (seen.has(i)) fill(i, color('seen'), c > 1 ? 5 : 0.5); });
-  if (finished) for (const i of result.path) fill(i, color('path'), 5);
+  if (finished) for (const i of result.path.slice(0, shown - result.visited.length + 1)) fill(i, color('path'), 5);
   fill(from, color('begin'), 2); fill(to, color('end'), 2);
   // The start holds a dot and the goal a ring, so colour is not the only difference.
   for (const i of [from, to]) {
@@ -32,8 +32,8 @@ function reset() { cancelAnimationFrame(timer); result = null; shown = 0; draw()
 function run() {
   cancelAnimationFrame(timer);
   result = search(cells, W, from, to, algorithm);
-  shown = matchMedia('(prefers-reduced-motion: reduce)').matches ? result.visited.length : 0;
-  const step = () => { shown += 4; draw(); if (shown < result.visited.length) timer = requestAnimationFrame(step); };
+  shown = matchMedia('(prefers-reduced-motion: reduce)').matches ? result.visited.length + result.path.length : 0;
+  const step = () => { shown += shown < result.visited.length ? 4 : 1; draw(); if (shown < result.visited.length + result.path.length) timer = requestAnimationFrame(step); };
   step();
 }
 
