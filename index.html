@@ -5,14 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مسار</title>
 <meta name="description" content="Watch path-finding algorithms work">
+<meta name="theme-color" content="#f4f1e8">
+<meta property="og:title" content="مسار">
+<meta property="og:description" content="Watch path-finding algorithms work">
+<meta property="og:image" content="https://benchachourb.github.io/media/masar-ar.webp">
 <link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="assets/base.js">
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="src/style.css">
 </head>
 <body>
 <header class="bar"></header>
 <main class="app">
-  <p data-t="intro"></p>
+  <div class="intro"><h1 data-t="heading"></h1><p class="lead muted" data-t="intro"></p></div>
   <div class="card row">
     <select id="algorithm" data-label="algorithm"></select>
     <button id="run" class="primary" type="button" data-t="run"></button>
@@ -23,7 +30,7 @@
   </div>
   <canvas id="grid" class="card" dir="ltr" role="img" data-label="intro"></canvas>
   <div class="row small legend" id="legend"></div>
-  <section class="card"><h2 data-t="compare"></h2><div id="stats" class="table"></div><p class="muted small" data-t="note"></p></section>
+  <section class="card"><h2 data-t="compare"></h2><div id="stats" class="table" tabindex="0" role="region" data-label="compare"></div><p class="muted small" data-t="note"></p></section>
 </main>
 <script type="module" src="src/app.js"></script>
 </body>

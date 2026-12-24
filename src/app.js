@@ -2,8 +2,8 @@ import { $, el, start } from '../assets/base.js';
 import { ALGORITHMS, maze, search } from './search.js';
 
 const TEXTS = {
-  ar: { title: 'مسار', intro: 'ارسم جدرانًا أو رمالًا بطيئة، حرّك البداية والنهاية، وشاهد كيف تبحث كل خوارزمية عن الطريق.', algorithm: 'الخوارزمية', run: 'ابدأ البحث', maze: 'متاهة', scatter: 'عوائق عشوائية', clear: 'مسح', draw: 'أداة الرسم', wall: 'جدار', sand: 'رمل (تكلفة 5)', erase: 'ممحاة', begin: 'البداية', end: 'النهاية', seen: 'خلايا مفحوصة', path: 'الطريق', compare: 'مقارنة على الخريطة نفسها', visited: 'خلايا مفحوصة', cost: 'تكلفة الطريق', steps: 'الخطوات', none: 'لا يوجد طريق', note: 'Dijkstra و*A يجدان دائمًا أرخص طريق. BFS يجد أقل عدد من الخطوات ويتجاهل الرمل. Greedy سريع لكن طريقه قد يكون أغلى.' },
-  en: { title: 'Masar', intro: 'Draw walls or slow sand, move the start and the goal, and watch how each algorithm looks for a route.', algorithm: 'Algorithm', run: 'Search', maze: 'Maze', scatter: 'Random obstacles', clear: 'Clear', draw: 'Drawing tool', wall: 'Wall', sand: 'Sand (cost 5)', erase: 'Eraser', begin: 'Start', end: 'Goal', seen: 'Checked cells', path: 'Route', compare: 'Compared on the same map', visited: 'Checked cells', cost: 'Route cost', steps: 'Steps', none: 'No route', note: 'Dijkstra and A* always find the cheapest route. BFS finds the fewest steps and ignores sand. Greedy is quick, but its route may cost more.' },
+  ar: { title: 'مسار', heading: 'شاهد الخوارزمية وهي تبحث عن الطريق', intro: 'ارسم جدرانًا أو رمالًا بطيئة، حرّك البداية والنهاية، وشاهد كيف تبحث كل خوارزمية عن الطريق.', algorithm: 'الخوارزمية', run: 'ابدأ البحث', maze: 'متاهة', scatter: 'عوائق عشوائية', clear: 'مسح', draw: 'أداة الرسم', wall: 'جدار', sand: 'رمل (تكلفة 5)', erase: 'ممحاة', begin: 'البداية', end: 'النهاية', seen: 'خلايا مفحوصة', path: 'الطريق', compare: 'مقارنة على الخريطة نفسها', visited: 'خلايا مفحوصة', cost: 'تكلفة الطريق', steps: 'الخطوات', none: 'لا يوجد طريق', note: 'Dijkstra و*A يجدان دائمًا أرخص طريق. BFS يجد أقل عدد من الخطوات ويتجاهل الرمل. Greedy سريع لكن طريقه قد يكون أغلى.' },
+  en: { title: 'Masar', heading: 'Watch an algorithm look for a route', intro: 'Draw walls or slow sand, move the start and the goal, and watch how each algorithm looks for a route.', algorithm: 'Algorithm', run: 'Search', maze: 'Maze', scatter: 'Random obstacles', clear: 'Clear', draw: 'Drawing tool', wall: 'Wall', sand: 'Sand (cost 5)', erase: 'Eraser', begin: 'Start', end: 'Goal', seen: 'Checked cells', path: 'Route', compare: 'Compared on the same map', visited: 'Checked cells', cost: 'Route cost', steps: 'Steps', none: 'No route', note: 'Dijkstra and A* always find the cheapest route. BFS finds the fewest steps and ignores sand. Greedy is quick, but its route may cost more.' },
 };
 const NAMES = { astar: 'A*', dijkstra: 'Dijkstra', greedy: 'Greedy', bfs: 'BFS' };
 const W = 41, H = 21, SIZE = 24, VALUE = { wall: 0, sand: 5, erase: 1 };
@@ -19,6 +19,12 @@ function draw() {
   cells.forEach((c, i) => { fill(i, color(c === 0 ? 'wall' : c > 1 ? 'sand' : 'surface'), c ? 0.5 : 0); if (seen.has(i)) fill(i, color('seen'), c > 1 ? 5 : 0.5); });
   if (finished) for (const i of result.path) fill(i, color('path'), 5);
   fill(from, color('begin'), 2); fill(to, color('end'), 2);
+  // The start holds a dot and the goal a ring, so colour is not the only difference.
+  for (const i of [from, to]) {
+    ctx.beginPath(); ctx.arc((i % W + 0.5) * SIZE, (Math.floor(i / W) + 0.5) * SIZE, 5, 0, 7);
+    ctx.fillStyle = ctx.strokeStyle = color('surface'); ctx.lineWidth = 2.5;
+    if (i === from) ctx.fill(); else ctx.stroke();
+  }
 }
 
 function reset() { cancelAnimationFrame(timer); result = null; shown = 0; draw(); compare(); }
@@ -67,3 +73,7 @@ start(TEXTS, (texts) => {
   $('#legend').replaceChildren(...['begin', 'end', 'wall', 'sand', 'seen', 'path'].map((k) => el('span', {}, el('i', { style: `background:var(--${k})` }), t[k])));
   draw(); compare();
 }, '../');
+
+// Open on a map worth looking at: two walls with gaps and a patch of sand, already searched.
+for (let y = 0; y < H; y++) { if (y < 15) cells[y * W + 13] = 0; if (y > 5) cells[y * W + 27] = 0; for (let x = 17; x < 24; x++) if (y > 6 && y < 15) cells[y * W + x] = 5; }
+reset(); run();
